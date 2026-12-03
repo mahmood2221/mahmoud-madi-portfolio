@@ -21,7 +21,6 @@ const CONSENT_STORAGE_KEY = 'mm_cookie_consent';
 const MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
 
 let isInitialized = false;
-let hasTrackedInitialPageView = false;
 
 export function getStoredConsent(): ConsentStatus {
   try {
@@ -52,6 +51,9 @@ function canTrack(): boolean {
 /**
  * Loads Google Analytics 4 (gtag.js) asynchronously ONLY in production
  * and ONLY after explicit user consent (Basic Consent Mode).
+ *
+ * IMPORTANT: gtag.js requires pushing the native `arguments` object
+ * (not a spread Array) into `window.dataLayer`.
  */
 export function initAnalytics(): void {
   if (!import.meta.env.PROD || !MEASUREMENT_ID) return;
@@ -72,11 +74,12 @@ export function initAnalytics(): void {
   isInitialized = true;
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  // Must push `arguments` (not `...args` Array) so gtag.js processes queued commands
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
   };
 
-  // Disable advertising & personalization signals; grant analytics only
   window.gtag('consent', 'default', {
     analytics_storage: 'granted',
     ad_storage: 'denied',
@@ -86,7 +89,7 @@ export function initAnalytics(): void {
 
   window.gtag('js', new Date());
   window.gtag('config', MEASUREMENT_ID, {
-    send_page_view: false,
+    send_page_view: true,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     anonymize_ip: true,
@@ -98,15 +101,6 @@ export function initAnalytics(): void {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
     script.setAttribute('data-ga-id', MEASUREMENT_ID);
     document.head.appendChild(script);
-  }
-
-  if (!hasTrackedInitialPageView) {
-    hasTrackedInitialPageView = true;
-    window.gtag('event', 'page_view', {
-      page_title: document.title,
-      page_location: window.location.href,
-      page_path: window.location.pathname,
-    });
   }
 }
 
