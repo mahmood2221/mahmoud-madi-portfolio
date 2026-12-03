@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "available": "Available for work",
+    "about": "About",
+    "stack": "Tech Stack",
+    "projects": "Projects",
+    "resume": "Resume",
+    "contact": "Contact",
+    "toggleTheme": "Toggle theme",
+    "switchLanguage": "Switch language to Arabic"
+  },
+  "hero": {
+    "badge": "Available for new projects & opportunities",
+    "greeting": "Hi, I'm",
+    "name": "Mahmoud Madi",
+    "title": "Full Stack Developer",
+    "bio": "I build full-stack web applications and turn ideas into practical digital products by crafting modern user interfaces and reliable, scalable backend systems.",
+    "viewProjects": "View Projects",
+    "downloadCv": "Download CV",
+    "cvUnavailable": "CV file is currently being updated — feel free to request a copy via email."
+  },
+  "about": {
+    "label": "About Me",
+    "heading": "Building clear, fast, and scalable digital products.",
+    "summary": "I am Mahmoud Madi, a graduate of the Islamic University of Gaza, Faculty of Information Technology, specializing in Mobile Computing and Smart Device Applications. I focus on Full Stack Web Development, writing clean code and designing solid architectures that combine thoughtful frontend experiences with reliable backend systems.",
+    "cards": {
+      "specialization": {
+        "title": "Web Specialization",
+        "body": "Designing and building end-to-end web applications using React and TypeScript on the frontend, paired with Laravel, Node.js, and MySQL on the backend."
+      },
+      "interests": {
+        "title": "Engineering Interests",
+        "body": "Software architecture, REST API design, real-time interactive features via WebSockets, and web performance optimization."
+      },
+      "methodology": {
+        "title": "Work Methodology",
+        "body": "Prioritizing simplicity and clarity, breaking systems into modular reusable components, and paying close attention to usability details."
+      },
+      "goals": {
+        "title": "Career Goals",
+        "body": "Contributing to meaningful digital products with real-world impact while continuously advancing in scalable systems engineering."
+      }
+    },
+    "educationTitle": "Education & Academic Background",
+    "educationBody": "B.Sc. in Information Technology — Mobile Computing and Smart Device Applications, Islamic University of Gaza.",
+    "viewCv": "View / Download CV (PDF)"
+  },
+  "tech": {
+    "label": "Tech Stack",
+    "heading": "Tools & Technologies I Work With",
+    "subtitle": "The core technologies I actively use to design, build, and ship web applications.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Database",
+      "tools": "Tools & Design"
+    }
+  },
+  "skills": {
+    "label": "Skills",
+    "heading": "Core Engineering Capabilities",
+    "subtitle": "End-to-end capabilities covering the full web application lifecycle from concept to deployment."
+  },
+  "projects": {
+    "label": "Featured Projects",
+    "heading": "Selected Work",
+    "subtitle": "A curated list of projects I am building, presented with their actual development status.",
+    "filters": {
+      "All": "All",
+      "Full Stack": "Full Stack",
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Mobile": "Mobile"
+    },
+    "liveDemo": "Live Demo",
+    "github": "GitHub",
+    "details": "Details",
+    "empty": "No projects match this category yet.",
+    "modal": {
+      "status": "Status",
+      "category": "Category",
+      "overview": "Overview",
+      "features": "Key Features",
+      "challenges": "Engineering Challenges",
+      "stack": "Tech Stack",
+      "close": "Close"
+    }
+  },
+  "resume": {
+    "label": "Resume",
+    "heading": "Background & Milestones",
+    "downloadCv": "Download CV",
+    "sections": {
+      "experience": "Work Experience",
+      "education": "Education",
+      "courses": "Courses",
+      "certificates": "Certificates",
+      "milestones": "Career Milestones",
+      "projects": "Key Projects"
+    }
+  },
+  "contact": {
+    "badge": "Available for new projects & opportunities",
+    "heading": "Let's work together on your next project.",
+    "subtitle": "Have an idea for a web app, SaaS platform, or Android application and want to turn it into a complete digital product? I'd love to hear about your project and collaborate with you.",
+    "emailLabel": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyAria": "Copy email address",
+    "form": {
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Full Name",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "name@example.com",
+      "messageLabel": "Project Details or Message",
+      "messagePlaceholder": "Tell me briefly about your project idea, requirements, or expected timeline...",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": "Your message has been sent successfully! Thank you for reaching out.",
+      "errors": {
+        "nameRequired": "Please enter your full name.",
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageRequired": "Please enter your project details or message (at least 10 characters).",
+        "cooldown": "Please wait 60 seconds before sending another message.",
+        "captchaRequired": "Please complete the \"I'm not a robot\" verification before sending.",
+        "captchaExpired": "Verification expired. Please verify again.",
+        "captchaError": "Verification failed to load. Please try again.",
+        "notConfigured": "EmailJS or reCAPTCHA configuration is missing in environment variables (.env).",
+        "sendFailed": "Unable to send message, please try again."
+      }
+    }
+  },
+  "footer": {
+    "role": "Mahmoud Madi — Full Stack Developer",
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top"
+  }
+}
