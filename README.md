@@ -70,5 +70,5 @@ You can deploy the `dist/` output from `npm run build` to **Vercel**, **Netlify*
 
 - **Build command**: `npm run build`
 - **Output directory**: `dist`
-- **Environment variables**: Add `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, `VITE_RECAPTCHA_SITE_KEY`, and optionally `VITE_SITE_URL` (your production domain, e.g., `https://yourdomain.com`, to automatically generate `canonical`, `og:url`, `robots.txt` sitemap link, and `sitemap.xml`) in your Vercel project settings.
+- **Environment variables**: Add `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, `VITE_RECAPTCHA_SITE_KEY`, `VITE_GA_MEASUREMENT_ID`, and optionally `VITE_SITE_URL` (your production domain, e.g., `https://mahmoud-madi-portfolio.vercel.app`, to automatically generate `canonical`, `og:url`, `robots.txt` sitemap link, and `sitemap.xml`) in your Vercel project settings.
 - **Vercel Configuration**: `vercel.json` is included with `cleanUrls`, security headers, and immutable asset caching.

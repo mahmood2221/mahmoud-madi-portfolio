@@ -134,6 +134,39 @@
   "footer": {
     "role": "Mahmoud Madi — Full Stack Developer",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "privacy": "Privacy Policy",
+    "cookieSettings": "Privacy Settings"
+  },
+  "consent": {
+    "title": "Privacy & Cookies",
+    "description": "We use Google Analytics 4 only with your consent to understand site visits and improve the experience, with zero ad tracking or data selling.",
+    "privacyLink": "Privacy Policy",
+    "accept": "Accept",
+    "decline": "Decline",
+    "close": "Close"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "This policy explains how data is handled on Mahmoud Madi's personal portfolio.",
+    "manageConsent": "Change Analytics Preference",
+    "sections": {
+      "analytics": {
+        "title": "1. Analytics (Google Analytics 4)",
+        "body": "Google Analytics 4 is loaded only after your explicit consent (Basic Consent Mode). Advertising signals and ad personalization are disabled, and no personally identifiable information (such as your name, email, or message content) is ever sent to Google Analytics."
+      },
+      "contact": {
+        "title": "2. Contact Form, EmailJS & reCAPTCHA",
+        "body": "When you submit the contact form, your name, email, and message are delivered via EmailJS solely to respond to your inquiry, protected by Google reCAPTCHA v2 against spam."
+      },
+      "storage": {
+        "title": "3. Local Storage",
+        "body": "Your browser's localStorage is used strictly to remember your language, theme preference (light/dark), and analytics consent choice."
+      },
+      "rights": {
+        "title": "4. Managing Your Consent",
+        "body": "You may accept or decline analytics at any time, and update your preference later via the Privacy Settings button in the footer."
+      }
+    }
   }
 }

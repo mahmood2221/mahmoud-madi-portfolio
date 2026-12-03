@@ -3,9 +3,12 @@ import { Logo } from './Logo';
 import { SocialIcon } from './SocialIcon';
 import { profileData } from '../data/profile';
 import { useLanguage } from '../hooks/useLanguage';
+import { useConsent } from '../context/ConsentContext';
+import { trackEvent } from '../utils/analytics';
 
 export function Footer() {
   const { t } = useLanguage();
+  const { openBanner, openPrivacy } = useConsent();
   const currentYear = new Date().getFullYear();
   const activeSocials = profileData.socials.filter((s) => Boolean(s.url));
 
@@ -22,9 +25,25 @@ export function Footer() {
             <p className="text-sm font-medium text-[var(--text-primary)]">
               {t('footer.role')}
             </p>
-            <p className="text-xs text-[var(--text-secondary)]">
-              © {currentYear} {profileData.name.en}. {t('footer.rights')}
-            </p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-secondary)]">
+              <span>
+                © {currentYear} {profileData.name.en}. {t('footer.rights')}
+              </span>
+              <button
+                type="button"
+                onClick={openPrivacy}
+                className="cursor-pointer underline-offset-2 hover:text-[var(--text-primary)] hover:underline"
+              >
+                {t('footer.privacy')}
+              </button>
+              <button
+                type="button"
+                onClick={openBanner}
+                className="cursor-pointer underline-offset-2 hover:text-[var(--text-primary)] hover:underline"
+              >
+                {t('footer.cookieSettings')}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -38,6 +57,9 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
+                onClick={() =>
+                  trackEvent('social_click', { platform: social.id, location: 'footer' })
+                }
                 className="inline-flex h-9 w-9 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--card)] text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--text-secondary)]/50 hover:text-[var(--text-primary)]"
               >
                 <SocialIcon id={social.id} />

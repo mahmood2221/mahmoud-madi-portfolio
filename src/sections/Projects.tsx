@@ -3,6 +3,7 @@ import { MotionReveal } from '../components/MotionReveal';
 import { ProjectCard } from '../components/ProjectCard';
 import { projectsData, type ProjectCategory, type ProjectItem } from '../data/projects';
 import { useLanguage } from '../hooks/useLanguage';
+import { trackEvent } from '../utils/analytics';
 
 const ProjectDetailModal = lazy(() => import('../components/ProjectDetailModal'));
 
@@ -19,6 +20,14 @@ export function Projects() {
     if (activeFilter === 'All') return projectsData;
     return projectsData.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
+
+  const handleSelectProject = (project: ProjectItem) => {
+    setSelectedProject(project);
+    trackEvent('project_view', {
+      project_name: project.name,
+      project_category: project.category,
+    });
+  };
 
   return (
     <section id="projects" className="border-b border-[var(--border)]">
@@ -69,7 +78,7 @@ export function Projects() {
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
             {filteredProjects.map((project, index) => (
               <MotionReveal key={project.id} delay={index * 0.05}>
-                <ProjectCard project={project} onSelect={setSelectedProject} />
+                <ProjectCard project={project} onSelect={handleSelectProject} />
               </MotionReveal>
             ))}
           </div>

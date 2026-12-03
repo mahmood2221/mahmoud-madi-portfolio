@@ -3,6 +3,7 @@ import { MotionReveal } from '../components/MotionReveal';
 import { profileData } from '../data/profile';
 import { resumeData, type ResumeSectionKey } from '../data/resume';
 import { useLanguage } from '../hooks/useLanguage';
+import { trackEvent } from '../utils/analytics';
 
 const SECTION_ORDER: ResumeSectionKey[] = [
   'experience',
@@ -42,6 +43,7 @@ export function Resume() {
               <a
                 href={profileData.cvUrl}
                 download
+                onClick={() => trackEvent('cv_download', { location: 'resume' })}
                 className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[#22C55E]/60"
               >
                 <FileDown className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />

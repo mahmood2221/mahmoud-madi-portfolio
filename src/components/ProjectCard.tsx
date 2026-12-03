@@ -3,6 +3,7 @@ import { SocialIcon } from './SocialIcon';
 import type { ProjectItem } from '../data/projects';
 import { useLanguage } from '../hooks/useLanguage';
 import { ProjectPreview } from './ProjectPreview';
+import { trackEvent } from '../utils/analytics';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -70,6 +71,12 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent('project_demo_click', {
+                project_name: project.name,
+                location: 'card',
+              })
+            }
             className="inline-flex items-center gap-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-secondary)]/50"
           >
             <span>{t('projects.liveDemo')}</span>

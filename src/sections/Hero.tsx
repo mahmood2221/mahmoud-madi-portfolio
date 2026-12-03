@@ -5,6 +5,7 @@ import { SocialIcon } from '../components/SocialIcon';
 import { MotionReveal } from '../components/MotionReveal';
 import { profileData } from '../data/profile';
 import { useLanguage } from '../hooks/useLanguage';
+import { trackEvent } from '../utils/analytics';
 
 export function Hero() {
   const { lang, isRTL, t } = useLanguage();
@@ -59,6 +60,7 @@ export function Hero() {
               <a
                 href={profileData.cvUrl}
                 download
+                onClick={() => trackEvent('cv_download', { location: 'hero' })}
                 className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-200 hover:border-[var(--text-secondary)]/50 active:scale-[0.98]"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -93,6 +95,9 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
+                onClick={() =>
+                  trackEvent('social_click', { platform: social.id, location: 'hero' })
+                }
                 className="inline-flex items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs font-medium text-[#666666] transition-colors duration-200 hover:border-[var(--text-secondary)]/50 hover:text-[var(--text-primary)] dark:text-[var(--text-secondary)]"
               >
                 <SocialIcon id={social.id} className="h-3.5 w-3.5" />

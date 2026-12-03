@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState, type ReactNode } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 export type Theme = 'light' | 'dark';
 
@@ -36,7 +37,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      trackEvent('theme_change', { theme: next });
+      return next;
+    });
   };
 
   return (

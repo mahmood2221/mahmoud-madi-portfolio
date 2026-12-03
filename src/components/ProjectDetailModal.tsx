@@ -4,6 +4,7 @@ import { SocialIcon } from './SocialIcon';
 import type { ProjectItem } from '../data/projects';
 import { useLanguage } from '../hooks/useLanguage';
 import { ProjectPreview } from './ProjectPreview';
+import { trackEvent } from '../utils/analytics';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
@@ -134,6 +135,12 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('project_demo_click', {
+                    project_name: project.name,
+                    location: 'modal',
+                  })
+                }
                 className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#111111] px-4 py-2.5 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-[#FAFAFA] dark:text-[#111111]"
               >
                 <span>{t('projects.liveDemo')}</span>

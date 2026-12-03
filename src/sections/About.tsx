@@ -2,6 +2,7 @@ import { FileDown } from 'lucide-react';
 import { MotionReveal } from '../components/MotionReveal';
 import { profileData } from '../data/profile';
 import { useLanguage } from '../hooks/useLanguage';
+import { trackEvent } from '../utils/analytics';
 
 const ABOUT_CARDS = ['specialization', 'interests', 'methodology', 'goals'] as const;
 
@@ -54,6 +55,7 @@ export function About() {
                 href={profileData.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('cv_download', { location: 'about' })}
                 className="inline-flex shrink-0 items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[#22C55E]/60"
               >
                 <FileDown className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />

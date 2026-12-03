@@ -17,6 +17,7 @@ import { SocialIcon } from '../components/SocialIcon';
 import { profileData } from '../data/profile';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTheme } from '../hooks/useTheme';
+import { trackEvent } from '../utils/analytics';
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 
@@ -146,6 +147,7 @@ export function Contact() {
       setName('');
       setEmail('');
       setMessage('');
+      trackEvent('generate_lead', { method: 'emailjs' });
     } catch {
       setStatus('error');
       setFeedback(t('contact.form.errors.sendFailed'));
@@ -231,6 +233,9 @@ export function Contact() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('social_click', { platform: social.id, location: 'contact' })
+                  }
                   className="group flex items-center justify-between rounded-[16px] border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-200 hover:border-[var(--text-secondary)]/40"
                 >
                   <div className="flex items-center gap-3.5">
